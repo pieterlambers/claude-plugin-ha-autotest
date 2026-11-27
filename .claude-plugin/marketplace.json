@@ -1,0 +1,11 @@
+{
+  "name": "claude-plugin-ha-autotest",
+  "owner": { "name": "claude-plugin-ha-autotest maintainers" },
+  "plugins": [
+    {
+      "name": "ha-autotest",
+      "source": "./",
+      "description": "Test Home Assistant configuration with a simulated clock and virtual devices, with live test status in a side panel."
+    }
+  ]
+}

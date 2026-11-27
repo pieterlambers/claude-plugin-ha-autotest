@@ -1,0 +1,50 @@
+- id: heating_on
+  alias: Heating on
+  # Deliberate bug: nothing runs this when the window is closed again.
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.room_too_cold
+      to: "on"
+    - trigger: time
+      at: "06:00:00"
+  conditions:
+    - condition: time
+      after: "06:00:00"
+      before: "22:00:00"
+    - condition: state
+      entity_id: binary_sensor.window
+      state: "off"
+    - condition: state
+      entity_id: binary_sensor.room_too_cold
+      state: "on"
+  actions:
+    - action: switch.turn_on
+      target:
+        entity_id: switch.heater
+
+- id: heating_off
+  alias: Heating off
+  triggers:
+    - trigger: template
+      id: warm
+      value_template: >
+        {{ states('sensor.room_temperature') | float(0)
+           > states('input_number.target_temperature') | float(99) + 0.5 }}
+    - trigger: time
+      id: night
+      at: "22:00:00"
+    - trigger: state
+      id: window
+      entity_id: binary_sensor.window
+      to: "on"
+  actions:
+    - action: switch.turn_off
+      target:
+        entity_id: switch.heater
+    - if:
+        - condition: trigger
+          id: window
+      then:
+        - action: notify.phone
+          data:
+            message: Window open, heating off

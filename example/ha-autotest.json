@@ -1,0 +1,10 @@
+{
+  "name": "heater example",
+  "ha_version": "2026.10.4",
+  "config": "config",
+  "tests": "tests",
+  "time_zone": "Europe/London",
+  "location": { "latitude": 51.48, "longitude": 0.0 },
+  "step_seconds": 30,
+  "jump_seconds": 300
+}

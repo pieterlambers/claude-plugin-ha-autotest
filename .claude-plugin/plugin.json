@@ -1,0 +1,6 @@
+{
+  "name": "ha-autotest",
+  "version": "0.1.0",
+  "description": "Test Home Assistant configuration with a simulated clock and virtual devices, with live test status in a side panel.",
+  "types": "./types/index.d.ts"
+}

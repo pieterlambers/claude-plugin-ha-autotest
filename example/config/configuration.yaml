@@ -1,0 +1,19 @@
+# A made-up heating setup, used to show the tests. It contains one deliberate bug.
+input_number:
+  target_temperature:
+    name: Target temperature
+    min: 5
+    max: 30
+    step: 0.5
+    initial: 20
+
+template:
+  - binary_sensor:
+      - name: Room too cold
+        unique_id: room_too_cold
+        delay_on: "00:02:00"
+        state: >
+          {{ states('sensor.room_temperature') | float(99)
+             < states('input_number.target_temperature') | float(0) - 0.5 }}
+
+automation: !include automations.yaml
